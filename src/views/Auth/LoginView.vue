@@ -17,7 +17,7 @@
                     </v-card-text>
                     <v-card-actions>
                         <v-spacer></v-spacer>
-                        <v-btn color="primary" @click="onSubmit">
+                        <v-btn color="primary" @click="onSubmit" :disabled="!valid">
                             Login
                         </v-btn>
                     </v-card-actions>

@@ -12,36 +12,43 @@ import OrdersView from '../views/User/OrdersView.vue'
 const routes = [
   {
     path: '/',
+    props: true,
     name: 'home',
     component: HomeView
   },
   {
     path: "/ad/:id",
+    props: true,
     name: "ad",
     component: AdView
   },
   {
     path: "/list",
+    props: true,
     name: "list",
     component: AdListView
   },
   {
     path: "/new",
+    props: true,
     name: "newAd",
     component: NewAdView
   },
   {
     path: "/login",
+    props: true,
     name: "login",
     component: LoginView
   },
   {
     path: "/registration",
+    props: true,
     name: "reg",
     component: RegistrationView
   },
   {
     path: "/orders",
+    props: true,
     name: "orders",
     component: OrdersView
   }

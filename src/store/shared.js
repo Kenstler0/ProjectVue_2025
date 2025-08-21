@@ -1,6 +1,36 @@
-export default{
-    state:{},
-    mutation:{},
-    action:{},
-    getters:{}
+export default {
+    state: {
+        loading: false,
+        error: null
+    },
+    mutation: {
+        setLoading(state, payload) {
+            state.loading = payload
+        },
+        setError(state, payload) {
+            state.error = payload
+        },
+        clearError(state) {
+            state.error = null
+        }
+    },
+    action: {
+        setLoading({ commit }, payload) {
+            commit('setLoading', payload)
+        },
+        setError({ commit }, payload) {
+            commit('setError', payload)
+        },
+        clearError({ commit }) {
+            commit('clearError')
+        }
+    },
+    getters: {
+        loading(state) {
+            return state.loading
+        },
+        error(state) {
+            return state.error
+        }
+    }
 }

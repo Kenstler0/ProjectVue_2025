@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import AuthGuard from './auth-guard'
 import HomeView from '../views/HomeView.vue'
 import AdListView from '../views/Ads/AdListView.vue'
 import AdView from '../views/Ads/AdView.vue'
@@ -6,6 +7,7 @@ import NewAdView from '../views/Ads/NewAdView.vue'
 import LoginView from '../views/Auth/LoginView.vue'
 import RegistrationView from '../views/Auth/RegistrationView.vue'
 import OrdersView from '../views/User/OrdersView.vue'
+
 
 
 
@@ -26,13 +28,15 @@ const routes = [
     path: "/list",
     props: true,
     name: "list",
-    component: AdListView
+    component: AdListView,
+    beforeEnter: AuthGuard
   },
   {
     path: "/new",
     props: true,
     name: "newAd",
-    component: NewAdView
+    component: NewAdView,
+    beforeEnter: AuthGuard
   },
   {
     path: "/login",
@@ -50,7 +54,8 @@ const routes = [
     path: "/orders",
     props: true,
     name: "orders",
-    component: OrdersView
+    component: OrdersView,
+    beforeEnter: AuthGuard
   }
 ]
 

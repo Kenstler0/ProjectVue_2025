@@ -20,6 +20,13 @@
         </v-list-item>
       </v-list>
 
+      <v-list-item @click="onLogout" v-if="isUserLoggedIn">
+        <template v-slot:prepend>
+          <v-icon icon="mdi-exit-to-app"></v-icon>
+        </template>
+        <v-list-item-title>Logout</v-list-item-title>
+      </v-list-item>
+
     </v-navigation-drawer>
     <v-app-bar app dark color="primary"> <v-app-bar-nav-icon @click="drawer = !drawer"></v-app-bar-nav-icon>
       <v-toolbar-title>
@@ -32,6 +39,10 @@
         <v-btn v-for="link in links" :key="link.title" :to="link.url">
           <v-icon start :icon="link.icon"></v-icon>
           {{ link.title }}
+        </v-btn>
+        <v-btn @click="onLogout" v-if="isUserLoggedIn">
+          <v-icon start icon="mdi-exit-to-app"></v-icon>
+          Logout
         </v-btn>
 
       </v-toolbar-items>
@@ -71,7 +82,7 @@ export default {
           { title: "Orders", icon: "mdi-bookmark-multiple-outline", url: "/orders" },
           { title: "New ad", icon: "mdi-note-plus-outline", url: "/new" },
           { title: "My ads", icon: "mdi-view-list-outline", url: "/list" }
-      ]
+        ]
       } else {
         return [
           { title: "Login", icon: "mdi-lock", url: "/login" },
@@ -83,6 +94,10 @@ export default {
   methods: {
     closeError() {
       this.$store.dispatch('clearError')
+    },
+    onLogout() {
+      this.$store.dispatch('logoutUser')
+      this.$router.push("/")
     }
   }
 
